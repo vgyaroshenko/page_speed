@@ -1,0 +1,7 @@
+Створи та активуй віртуальне середовище:
+python3 -m venv .venv
+source .venv/bin/activate
+Встанови залежності:
+pip install requests openpyxl
+Запусти:
+python3 pagespeed_to_xlsx.py urls.txt
