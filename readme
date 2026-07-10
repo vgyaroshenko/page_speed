@@ -2,6 +2,9 @@
 python3 -m venv .venv
 source .venv/bin/activate
 Встанови залежності:
-pip install requests openpyxl
+pip install -r requirements.txt
+Задай API-ключ PageSpeed Insights (без нього скрипт не запуститься):
+cp .env.example .env
+# та встав свій ключ у файл .env
 Запусти:
 python3 pagespeed_to_xlsx.py urls.txt

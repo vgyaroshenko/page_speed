@@ -1,10 +1,14 @@
+import os
 import requests
 from urllib.parse import urlparse
 from datetime import datetime
+from dotenv import load_dotenv
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 
-API_KEY = "AIzaSyB394UrDMRzqusDkdBixJXayI8sW0pdexE"  # <-- встав свій API key
+load_dotenv()
+
+API_KEY = os.environ.get("PAGESPEED_API_KEY")
 API_URL = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
 
 
@@ -512,6 +516,11 @@ if __name__ == "__main__":
 
     if len(sys.argv) != 2:
         print("Використання: python3 pagespeed_to_xlsx.py urls.txt")
+        sys.exit(1)
+
+    if not API_KEY:
+        print("Помилка: не задано змінну середовища PAGESPEED_API_KEY.")
+        print("Встанови її перед запуском, наприклад: export PAGESPEED_API_KEY=твій_ключ")
         sys.exit(1)
 
     input_file = sys.argv[1]

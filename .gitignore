@@ -1,3 +1,6 @@
 *.xlsx
 urls_gost.txt
 urls_СС.txt
+urls_globus.txt
+.DS_Store
+.env
